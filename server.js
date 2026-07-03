@@ -4,11 +4,7 @@ const PORT = process.env.PORT || 3000;
   
 app.get('/', (req, res) => { 
   res.send(` 
-   
-
-
-    
-   <!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -350,26 +346,15 @@ h1,h2,h3,h4,.display-font{font-family:'Big Shoulders Display',sans-serif !import
       <div class="col-6 col-md-3">
         <div class="bento big"><i class="fa-brands fa-git-alt"></i><div class="name">Git & CI/CD</div><div class="lvl">Avancé</div></div>
       </div>
-
-
       <div class="col-6 col-md-3">
         <div class="bento big"><i class="fa-solid fa-cloud"></i><div class="name">Cloud Computing</div><div class="lvl">Avancé</div></div>
       </div>
-
-
-
       <div class="col-6 col-md-3">
         <div class="bento big"><i class="fa-solid fa-cubes"></i><div class="name">Docker</div><div class="lvl">Avancé</div></div>
       </div>
-
-
       <div class="col-6 col-md-3">
-        <div class="bento big"><i class="fa-solid fa-dharmachakra"></i><div class="name">Kubernets</div><div class="lvl">Avancé</div></div>
+        <div class="bento big"><i class="fa-solid fa-dharmachakra"></i><div class="name">Kubernetes</div><div class="lvl">Avancé</div></div>
       </div>
-
-      
-
-      
     </div>
   </div>
 </section>
@@ -559,25 +544,22 @@ h1,h2,h3,h4,.display-font{font-family:'Big Shoulders Display',sans-serif !import
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
 <script>
-  
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // editor tab switching (visual only, cycles active tab styling)
   const tabs = document.querySelectorAll('.editor-tab');
   tabs.forEach(t => t.addEventListener('click', () => {
     tabs.forEach(x => x.classList.remove('active'));
     t.classList.add('active');
   }));
 
-  // scrollspy
   const sections = document.querySelectorAll('section[id], header[id]');
   const navLinks = document.querySelectorAll('.nav-link-custom');
   const spyObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if(entry.isIntersecting){
         navLinks.forEach(l => l.classList.remove('active'));
-        const active = document.querySelector(`.nav - link - custom[href = "#${entry.target.id}"]`);
+        const active = document.querySelector(`.nav-link-custom[href="#${entry.target.id}"]`);
         if(active) active.classList.add('active');
       }
     });
@@ -593,7 +575,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // animated counters
   const counters = document.querySelectorAll('.stat-num');
   const countObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
@@ -613,7 +594,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }, {threshold:0.6});
   counters.forEach(c => countObserver.observe(c));
 
-  // project filter
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectItems = document.querySelectorAll('.project-item');
   filterBtns.forEach(btn => {
@@ -628,7 +608,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // contact form
   const form = document.getElementById('contactForm');
   const toast = document.getElementById('successToast');
   form.addEventListener('submit', (e) => {
@@ -648,11 +627,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
-
-   
-
-
-
   `); 
 }); 
   
